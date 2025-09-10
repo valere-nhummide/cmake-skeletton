@@ -1,0 +1,52 @@
+buildType:
+  default: debug
+  choices:
+    debug:
+      short: Debug
+      long: Emit debug information
+      buildType: Debug
+    release:
+      short: Release
+      long: Optimize generated code
+      buildType: Release
+    dev:
+      short: Dev
+      long: Optimized with debug information
+      buildType: RelWithDebInfo
+
+sanitizer:
+  default: none
+  choices:
+    none:
+      short: None
+      long: No sanitizer
+    address:
+      short: Address
+      long: Address sanitizer
+      settings:
+        MYPROJECT_USE_SANITIZER: Address
+    fuzzer:
+      short: Fuzzer
+      long: Fuzzer sanitizer
+      settings:
+        MYPROJECT_USE_SANITIZER: Fuzzer
+    leak:
+      short: Leak
+      long: Leak sanitizer
+      settings:
+        MYPROJECT_USE_SANITIZER: Leak
+    memory:
+      short: Memory
+      long: Memory sanitizer
+      settings:
+        MYPROJECT_USE_SANITIZER: Memory
+    thread:
+      short: Thread
+      long: Thread sanitizer
+      settings:
+        MYPROJECT_USE_SANITIZER: Thread
+    undefined:
+      short: Undefined
+      long: Undefined behaviour sanitizer
+      settings:
+        MYPROJECT_USE_SANITIZER: Undefined

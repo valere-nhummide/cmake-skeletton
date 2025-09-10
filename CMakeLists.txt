@@ -15,6 +15,8 @@ endif()
 # Establish the project options
 option(MYPROJECT_BUILD_SAMPLES "Set to ON to build samples" ${MYPROJECT_STANDALONE_PROJECT})
 option(MYPROJECT_BUILD_TESTS "Set to ON to build tests" ${MYPROJECT_STANDALONE_PROJECT})
+option(MYPROJECT_USE_SANITIZER "Build and link with specified sanitizer.\
+                                 Choices are: Address, Fuzzer, Thread, Undefined, Leak, Memory" "")
 
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
@@ -24,6 +26,24 @@ set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "-g -O3")
 add_link_options(
   $<$<STREQUAL:"${CMAKE_BUILD_TYPE}","RelWithDebInfo">:-rdynamic>)
 set(CMAKE_CXX_FLAGS_RELEASE "-g -O3 -DNDEBUG")
+
+add_compile_options($<$<STREQUAL:"${MYPROJECT_USE_SANITIZER}","Address">:-fsanitize=address>)
+add_link_options($<$<STREQUAL:"${MYPROJECT_USE_SANITIZER}","Address">:-fsanitize=address>)
+
+add_compile_options($<$<STREQUAL:"${MYPROJECT_USE_SANITIZER}","Fuzzer">:-fsanitize=fuzzer,address>)
+add_link_options($<$<STREQUAL:"${MYPROJECT_USE_SANITIZER}","Fuzzer">:-fsanitize=fuzzer,address>)
+
+add_compile_options($<$<STREQUAL:"${MYPROJECT_USE_SANITIZER}","Thread">:-fsanitize=thread>)
+add_link_options($<$<STREQUAL:"${MYPROJECT_USE_SANITIZER}","Thread">:-fsanitize=thread>)
+
+add_compile_options($<$<STREQUAL:"${MYPROJECT_USE_SANITIZER}","Undefined">:-fsanitize=undefined>)
+add_link_options($<$<STREQUAL:"${MYPROJECT_USE_SANITIZER}","Undefined">:-fsanitize=undefined>)
+
+add_compile_options($<$<STREQUAL:"${MYPROJECT_USE_SANITIZER}","Leak">:-fsanitize=leak>)
+add_link_options($<$<STREQUAL:"${MYPROJECT_USE_SANITIZER}","Leak">:-fsanitize=leak>)
+
+add_compile_options($<$<STREQUAL:"${MYPROJECT_USE_SANITIZER}","Memory">:-fsanitize=memory>)
+add_link_options($<$<STREQUAL:"${MYPROJECT_USE_SANITIZER}","Memory">:-fsanitize=memory>)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED YES)
